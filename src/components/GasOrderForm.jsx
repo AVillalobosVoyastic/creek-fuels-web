@@ -197,7 +197,7 @@ const GasOrderForm = () => {
   };
 
   try {
-    await axios.post('https://rm-parks-api.up.railway.app/send-message', payload);
+    await axios.post('https://creek-fuels-api.up.railway.app/send-message', payload);
     //await axios.post('http://localhost:8080/send-message', payload);
     setIsLoading(false); // ✅ Desactiva el spinner antes de mostrar mensaje
     await MySwal.fire('¡Pedido enviado!', 'El pedido fue enviado correctamente.', 'success');
