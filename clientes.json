@@ -1,0 +1,167 @@
+{
+  "clientes": [
+    {
+      "id": "fpnBWE9vf0IDjc90=P=83xvLJmdQI4=wcEu7OKSoiT5u=ezMmZ57KAohzQFq",
+      "nombre": "GGR",
+      "grupo": "GGR/LOBO",
+      "servicio": "GGR",
+      "estaciones": [
+        "SRV",
+        "ORITO 1",
+        "ORITO 2",
+        "SAUCEDA",
+        "SOLIDARIDAD",
+        "REVOLUCION",
+        "RIVERAS"
+      ]
+    },
+    {
+      "id": "pfteko2ag_5l2JSOdSPoLxm7NkW=V2Vbtb0CxEd1RA8ceUAN5XE3CzMRP0ah",
+      "nombre": "MULTISERVICIOS LA VILLITA",
+      "grupo": "LA VILLITA/LOBO",
+      "servicio": "GGR",
+      "estaciones": [
+        "LA RIOJA",
+        "VILLA DE COS",
+        "LA HIGUERA",
+        "VALPARAISO",
+        "CHAPULTEPEC",
+        "SAN RAMON"
+      ]
+    },
+    {
+      "id": "FQ2auAYF4t=X7bzkxb_8fcGrnM1BVOdy6N-M3tUoUQyz_VvS_VzCweQW89ms",
+      "nombre": "PETROVALPA",
+      "grupo": "PETROVALPA/LOBO",
+      "servicio": "GGR",
+      "estaciones": ["PETROLIFEROS DEL VALLE"]
+    },
+    {
+      "id": "rICHzJdAuY9xQWqiSQkc_=_vC3wwyF5WGWPr-FTID-wzMjPRLqWDUR3hTslx",
+      "nombre": "BP",
+      "grupo": "SERVICIO AURORA/LOBO",
+      "servicio": "GGR",
+      "estaciones": ["SERVICIO AURORA"]
+    },
+    {
+      "id": "K-xauIAphdm3JmzAQK0fdnPRSrr9D37Wmv9jlbqoRlMmF5mDcGGq91-1E",
+      "nombre": "TMK",
+      "grupo": "TMK/LOBO",
+      "servicio": "GGR",
+      "estaciones": ["TRANSPORTES MEDIO KILO"]
+    },
+    {
+      "id": "cCZaFXuA95vDm1mpimhjoliPrjQ2spwb=WXw=btfa_NjaQhc6LRRLfUEboRv",
+      "nombre": "CARBURAGS",
+      "grupo": "CARBURAGS/LOBO",
+      "servicio": "GGR",
+      "estaciones": ["CARBURAGS"]
+    },
+    {
+      "id": "rcSsNdtWHADX5dkhmeUjj4EjL1i5FFx5HoRob7ILIHF7T_dRlunC79n1B5zb",
+      "nombre": "PETROLAGUNA",
+      "grupo": "PETROLAGUNA/LOBO",
+      "servicio": "GGR",
+      "estaciones": [
+        "SUC. BERMEJILLO",
+        "SUC. MAPIMI",
+        "SUC. AGUAMARINA",
+        "SUC. HIDALGO",
+        "SUC. JUSTO SIERRA",
+        "SUC. VERGEL",
+        "SUC. INDEPENDENCIA",
+        "SUC. NAZARENO",
+        "SUC. AGUSTIN CASTRO",
+        "SUC. CEBALLOS",
+        "SUC. LA MANZANA"
+      ]
+    },
+    {
+      "id": "a=J1D_e7l=gM08oU9X2p_5fV3l-Q4b5_pT7x_R8h9-tK=a_B2d5_zW_6o7N",
+      "nombre": "PETRO SERVICIO PILOTOS",
+      "grupo": "PILOTOS/LOBO",
+      "servicio": "GGR",
+      "estaciones": ["PETRO SERVICIO PILOTOS"]
+    },
+    {
+      "id": "J9r_L2t=F4p8-V6y0k_Z1h3q=W7n5m-X8C2d_T0s9-uD=g_H3v6_bK_5o1P",
+      "nombre": "GRUPO TOP ENERGY",
+      "grupo": "TOP ENERGY/LOBO",
+      "servicio": "GGR",
+      "estaciones": [
+        "TANTOCOB",
+        "ALIA",
+        "ANDARES",
+        "POZOS A",
+        "POZOS B",
+        "DUCATI"
+      ]
+    },
+    {
+      "id": "M7d_R3x=Q9p2-L6h8t_Y5v1j=W0k4c-Z2N7m_T8s5-uF=g_H4r9_bK_1o3P",
+      "nombre": "SERVICIO AGÜITAS",
+      "grupo": "SERVICIO AGUITAS/LOBO",
+      "servicio": "GGR",
+      "estaciones": [
+        "BALA GAS"
+      ]
+    },
+    {
+      "id": "K2y_T9v=J6p4-D1h7n_Z8m0q=W5x3l-V4R6c_P3f8-uG=d_H7k2_bL_9o1S",
+      "nombre": "GASOLINAS Y RENDIMIENTOS",
+      "grupo": "GYR-LOBO",
+      "servicio": "GGR",
+      "estaciones": [
+        "TLAQUEPAQUE ARCA",
+        "CADEREYTA ARCA"
+      ]
+    },
+    {
+      "id": "P4k_M6h=V9c1-Z3r8j_L7t0y=W2n5d-Y1F9s_Q8p4-uB=f_G5x7_bH_2o6K",
+      "nombre": "AUTOTRANSPORTES UNION SAN FRANCISCO",
+      "grupo": "LA UNION/LOBO",
+      "servicio": "GGR",
+      "estaciones": [
+        "AUTOTRANSPORTES UNION SAN FRANCISCO"
+      ]
+    },
+    {
+      "id": "B5j_M6h=V9c1-Z3r8j_L7t0y=W2n5d-Y1F9s_Q8p4-uB=f_G5x7_bH_idpt",
+      "nombre": "COMBURSA",
+      "grupo": "GGR/COMBORSA",
+      "servicio": "COMBORSA",
+      "estaciones": [
+        "COMBORSA"
+      ]
+    },
+    {
+      "id": "ABC123",
+      "nombre": "Alejandro Rodríguez",
+      "grupo": "Test Pedidos Gasolina",
+      "servicio": "GGR",
+      "estaciones": ["Estación A", "Estación B", "Estación C"]
+    },
+    {
+      "id": "XYZ123",
+      "nombre": "GASERA TEST",
+      "grupo": "Test Pedidos Gasolina",
+      "servicio": "GGR",
+      "estaciones": ["GASERA TEST"]
+    }
+  ],
+  "servicios": {
+    "GGR": {
+      "terminales": [
+        "NUSTAR NL",
+        "CITGO BROWNSVILLE",
+        "ALTAMIRA",
+        "HARLINGEN"
+      ]
+    },
+    "COMBORSA": {
+      "terminales": [
+        "CEDIS COMBORSA"
+      ]
+    }
+  }
+}
