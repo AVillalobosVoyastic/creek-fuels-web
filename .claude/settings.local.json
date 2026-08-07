@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(timeout 15 npm view puppeteer version)",
+      "Bash(mkdir -p /tmp/claude-1000/-mnt-c-laragon-www-creek-fuels-web/3adb18c6-3c6f-4212-b9bf-bc59347bcedf/scratchpad/pdfgen)",
+      "Bash(npm init *)",
+      "Bash(npm install *)"
+    ]
+  }
+}

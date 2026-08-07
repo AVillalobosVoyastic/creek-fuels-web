@@ -19,6 +19,7 @@ const GasOrderForm = () => {
   const [cliente, setCliente] = useState(null);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [servicios, setServicios] = useState({});
   const [terminales, setTerminales] = useState([]);
 
   const [formData, setFormData] = useState({
@@ -28,6 +29,7 @@ const GasOrderForm = () => {
     tipoRemolque: '',
     gasolina1: '',
     gasolina2: '',
+    proveedor: '',
     terminal: '',
     fechaEntrega: '',
     observaciones: '',
@@ -60,6 +62,12 @@ const GasOrderForm = () => {
   }, [terminales]);
 
   useEffect(() => {
+    // Actualiza las terminales disponibles según el proveedor seleccionado
+    const terminalesProveedor = servicios?.[formData.proveedor]?.terminales || [];
+    setTerminales(terminalesProveedor);
+  }, [formData.proveedor, servicios]);
+
+  useEffect(() => {
     async function fetchCliente() {
       if (!id) {
         setError('URL inválida: no se proporcionó identificador');
@@ -73,9 +81,7 @@ const GasOrderForm = () => {
           setError(`Identificador "${id}" no encontrado`);
         } else {
           setCliente(c);
-          // Cargar terminales según el servicio del cliente
-          const servicioTerminales = data.servicios?.[c.servicio]?.terminales || [];
-          setTerminales(servicioTerminales);
+          setServicios(data.servicios || {});
         }
       } catch (err) {
         console.error(err);
@@ -102,16 +108,21 @@ const GasOrderForm = () => {
         estacion2: ['Full', 'Patona compartida'].includes(value) && oneEstacion ? estacionUnica : '',
       }));
       return;
-    } else {
-      setFormData((f) => ({ ...f, [name]: value }));
     }
+
+    // Reset terminal si cambia el proveedor
+    if (name === 'proveedor') {
+      setFormData((f) => ({ ...f, proveedor: value, terminal: '' }));
+      return;
+    }
+
+    setFormData((f) => ({ ...f, [name]: value }));
   };
 
   const handleReset = () => {
     const hasNoEstaciones = cliente.estaciones.length === 0;
     const oneEstacion = cliente.estaciones.length === 1;
     const estacionUnica = oneEstacion ? cliente.estaciones[0] : '';
-    const terminalUnica = terminales.length === 1 ? terminales[0] : '';
 
     setFormData({
       fca: hasNoEstaciones,
@@ -120,7 +131,8 @@ const GasOrderForm = () => {
       tipoRemolque: '',
       gasolina1: '',
       gasolina2: '',
-      terminal: terminalUnica,
+      proveedor: '',
+      terminal: '',
       fechaEntrega: '',
       observaciones: '',
     });
@@ -157,6 +169,7 @@ const GasOrderForm = () => {
           ? `<div><strong>Combustible R2:</strong></div> <div>${formData.gasolina2}</div>`
           : ''
       }
+      <div><strong>Proveedor:</strong></div> <div>${formData.proveedor}</div>
       <div><strong>Terminal:</strong></div> <div>${formData.terminal}</div>
       <div><strong>${formData.fca ? 'Fecha de carga:' : 'Fecha de entrega:'}</strong></div>
       <div>${formData.fechaEntrega}</div>
@@ -191,6 +204,7 @@ const GasOrderForm = () => {
     tipoRemolque: formData.tipoRemolque,
     gasolina1: formData.gasolina1,
     gasolina2: ['Full', 'Patona compartida'].includes(formData.tipoRemolque) ? formData.gasolina2 : null,
+    proveedor: formData.proveedor,
     terminal: formData.terminal,
     fechaEntrega: formData.fechaEntrega,
     observaciones: formData.observaciones,
@@ -298,8 +312,18 @@ const GasOrderForm = () => {
             )}
 
             <div className="form-group">
+              <label>Proveedor</label>
+              <select name="proveedor" value={formData.proveedor} onChange={handleChange} required>
+                <option value="">Selecciona</option>
+                {Object.keys(servicios).map((s) => (
+                  <option key={s} value={s}>{s}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="form-group">
               <label>Terminal</label>
-              <select name="terminal" value={formData.terminal} onChange={handleChange} required>
+              <select name="terminal" value={formData.terminal} onChange={handleChange} required disabled={!formData.proveedor}>
                 <option value="">Selecciona</option>
                 {terminales.map((t) => (
                   <option key={t} value={t}>{t}</option>

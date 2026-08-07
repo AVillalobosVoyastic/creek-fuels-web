@@ -1,0 +1,71 @@
+{
+  "clientes": [
+    {
+      "id": "fpnBWE9vf0IDjc90=P=83xvLJmdQI4=wcEu7OKSoiT5u=ezMmZ57KAohzQFq",
+      "nombre": "GGR",
+      "grupo": "RM / GRUPO RIVAS / OPS",
+      "servicio": "RM-PARKS",
+      "estaciones": [
+        "SRV",
+        "ORITO 1",
+        "ORITO 2",
+        "SAUCEDA",
+        "SOLIDARIDAD",
+        "REVOLUCION",
+        "RIVERAS"
+      ]
+    },
+    {
+      "id": "rcSsNdtWHADX5dkhmeUjj4EjL1i5FFx5HoRob7ILIHF7T_dRlunC79n1B5zb",
+      "nombre": "PETROLAGUNA",
+      "grupo": "RM / PETROLAGUNA",
+      "servicio": "RM-PARKS",
+      "estaciones": [
+        "SUC. BERMEJILLO",
+        "SUC. MAPIMI",
+        "SUC. AGUAMARINA",
+        "SUC. HIDALGO",
+        "SUC. JUSTO SIERRA",
+        "SUC. VERGEL",
+        "SUC. INDEPENDENCIA",
+        "SUC. NAZARENO",
+        "SUC. AGUSTIN CASTRO",
+        "SUC. CEBALLOS",
+        "SUC. LA MANZANA",
+        "CEDIS GGR"
+      ]
+    },
+    {
+      "id": "pfteko2ag_5l2JSOdSPoLxm7NkW=V2Vbtb0CxEd1RA8ceUAN5XE3CzMRP0ah",
+      "nombre": "MULTISERVICIOS LA VILLITA",
+      "grupo": "RM / LA VILLITA",
+      "servicio": "RM-PARKS",
+      "estaciones": [
+        "LA RIOJA",
+        "VILLA DE COS",
+        "LA HIGUERA",
+        "VALPARAISO",
+        "CHAPULTEPEC",
+        "SAN RAMON"
+      ]
+    },
+    {
+      "id": "Xm3Tr8nH2dr0_9pK5jL7wV1cF4bG6sR0uY=tZ_nA=eQ2vB8xM_kP4oC7iE5",
+      "nombre": "TRANSHIDRO",
+      "grupo": "RM / TRANSHIDRO",
+      "servicio": "RM-PARKS",
+      "estaciones": [
+        "GOMEZ PORTUGAL"
+      ]
+    }
+  ],
+  "servicios": {
+    "RM-PARKS": {
+      "terminales": [
+        "NUSTAR",
+        "CITGO",
+        "HARLINGEN"
+      ]
+    }
+  }
+}
