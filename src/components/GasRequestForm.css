@@ -1,5 +1,5 @@
 body {
-  background-color: #d4a85d!important;
+  background-color: #0d47a1!important;
 }
 body label, h2 {
   color: #fff!important;
@@ -75,6 +75,10 @@ body label, h2 {
 
 .form-actions button[type="button"] {
   background-color: #888;
+}
+
+.form-actions button[type="submit"] {
+  background-color: #198754;
 }
 
 .form-actions button:hover {

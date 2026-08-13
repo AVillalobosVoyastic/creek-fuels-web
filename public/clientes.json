@@ -1,9 +1,9 @@
 {
+  "grupoWhatsapp": "PEDIDOS F1945",
   "clientes": [
     {
       "id": "pfteko2ag_5l2JSOdSPoLxm7NkW=V2Vbtb0CxEd1RA8ceUAN5XE3CzMRP0ah",
       "nombre": "MULTISERVICIOS LA VILLITA",
-      "grupo": "Creek fuels / la villita",
       "estaciones": [
         "LA RIOJA",
         "VILLA DE COS",
@@ -16,7 +16,6 @@
     {
       "id": "fpnBWE9vf0IDjc90=P=83xvLJmdQI4=wcEu7OKSoiT5u=ezMmZ57KAohzQFq",
       "nombre": "GGR",
-      "grupo": "RM / GRUPO RIVAS / OPS",
       "estaciones": [
         "SRV",
         "ORITO 1",
@@ -30,7 +29,6 @@
     {
       "id": "rcSsNdtWHADX5dkhmeUjj4EjL1i5FFx5HoRob7ILIHF7T_dRlunC79n1B5zb",
       "nombre": "PETROLAGUNA",
-      "grupo": "RM / PETROLAGUNA",
       "estaciones": [
         "SUC. BERMEJILLO",
         "SUC. MAPIMI",
@@ -49,43 +47,36 @@
     {
       "id": "Xm3Tr8nH2dr0_9pK5jL7wV1cF4bG6sR0uY=tZ_nA=eQ2vB8xM_kP4oC7iE5",
       "nombre": "TRANSHIDRO",
-      "grupo": "RM / TRANSHIDRO",
       "estaciones": ["GOMEZ PORTUGAL"]
     },
     {
       "id": "FQ2auAYF4t=X7bzkxb_8fcGrnM1BVOdy6N-M3tUoUQyz_VvS_VzCweQW89ms",
       "nombre": "PETROVALPA",
-      "grupo": "PETROVALPA/LOBO",
       "estaciones": ["PETROLIFEROS DEL VALLE"]
     },
     {
       "id": "rICHzJdAuY9xQWqiSQkc_=_vC3wwyF5WGWPr-FTID-wzMjPRLqWDUR3hTslx",
       "nombre": "BP",
-      "grupo": "SERVICIO AURORA/LOBO",
       "estaciones": ["SERVICIO AURORA"]
     },
     {
       "id": "K-xauIAphdm3JmzAQK0fdnPRSrr9D37Wmv9jlbqoRlMmF5mDcGGq91-1E",
       "nombre": "TMK",
-      "grupo": "TMK/LOBO",
       "estaciones": ["TRANSPORTES MEDIO KILO"]
     },
     {
       "id": "cCZaFXuA95vDm1mpimhjoliPrjQ2spwb=WXw=btfa_NjaQhc6LRRLfUEboRv",
       "nombre": "CARBURAGS",
-      "grupo": "CARBURAGS/LOBO",
       "estaciones": ["CARBURAGS"]
     },
     {
       "id": "a=J1D_e7l=gM08oU9X2p_5fV3l-Q4b5_pT7x_R8h9-tK=a_B2d5_zW_6o7N",
       "nombre": "PETRO SERVICIO PILOTOS",
-      "grupo": "PILOTOS/LOBO",
       "estaciones": ["PETRO SERVICIO PILOTOS"]
     },
     {
       "id": "J9r_L2t=F4p8-V6y0k_Z1h3q=W7n5m-X8C2d_T0s9-uD=g_H3v6_bK_5o1P",
       "nombre": "GRUPO TOP ENERGY",
-      "grupo": "TOP ENERGY/LOBO",
       "estaciones": [
         "TANTOCOB",
         "ALIA",
@@ -98,47 +89,54 @@
     {
       "id": "M7d_R3x=Q9p2-L6h8t_Y5v1j=W0k4c-Z2N7m_T8s5-uF=g_H4r9_bK_1o3P",
       "nombre": "SERVICIO AGÜITAS",
-      "grupo": "SERVICIO AGUITAS/LOBO",
       "estaciones": ["BALA GAS"]
     },
     {
       "id": "K2y_T9v=J6p4-D1h7n_Z8m0q=W5x3l-V4R6c_P3f8-uG=d_H7k2_bL_9o1S",
       "nombre": "GASOLINAS Y RENDIMIENTOS",
-      "grupo": "GYR-LOBO",
       "estaciones": ["TLAQUEPAQUE ARCA", "CADEREYTA ARCA"]
     },
     {
       "id": "P4k_M6h=V9c1-Z3r8j_L7t0y=W2n5d-Y1F9s_Q8p4-uB=f_G5x7_bH_2o6K",
       "nombre": "AUTOTRANSPORTES UNION SAN FRANCISCO",
-      "grupo": "LA UNION/LOBO",
       "estaciones": ["AUTOTRANSPORTES UNION SAN FRANCISCO"]
     },
     {
       "id": "B5j_M6h=V9c1-Z3r8j_L7t0y=W2n5d-Y1F9s_Q8p4-uB=f_G5x7_bH_idpt",
       "nombre": "COMBURSA",
-      "grupo": "GGR/COMBORSA",
       "estaciones": ["COMBORSA"]
+    },
+    {
+      "id": "xqgR8b3jz8D5JoBSrJ2n7Cx9ENVxZ1aoWH-ee9qTnBiTmQNmEuwMQlq7palN",
+      "nombre": "TRANSPORTES ARLEQUÍN",
+      "estaciones": ["BASE CALERA ZAC"]
     }
   ],
-  "servicios": {
-    "CREEK-FUELS": {
-      "terminales": ["NUSTAR", "CITGO", "HARLINGEN", "PEMEX"]
-    },
-    "RM-PARKS": {
-      "terminales": ["NUSTAR", "CITGO", "HARLINGEN"]
-    },
-    "LOBO": {
-      "terminales": [
-        "NUSTAR NL",
-        "CITGO BROWNSVILLE",
-        "ALTAMIRA",
-        "HARLINGEN",
-        "REYNOSA PEMEX",
-        "CADEREYTA PEMEX"
-      ]
-    },
-    "COMBORSA": {
-      "terminales": ["CEDIS COMBORSA"]
-    }
-  }
+  "proveedores": [
+    "New World Fuel",
+    "Creek Fuels",
+    "Myecoga",
+    "Petrolíferos Lobo",
+    "Abastecedora de Combustibles",
+    "Petrosmart",
+    "Norteamericana de Combustibles",
+    "Corpoil",
+    "Comborsa",
+    "Enerey"
+  ],
+  "terminales": [
+    "Nustar",
+    "Pemex Zac",
+    "Pemex Ags",
+    "Pemex Tuxpan",
+    "Pemex Cadereyta",
+    "Pemex Reynosa",
+    "Citgo",
+    "Olstor",
+    "Harlingen",
+    "Comborsa Reynosa",
+    "Bulkmatic Salinas",
+    "Marathon",
+    "Flint Hills"
+  ]
 }

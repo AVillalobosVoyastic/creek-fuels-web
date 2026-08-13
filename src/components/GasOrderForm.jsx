@@ -1,28 +1,25 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import './GasRequestForm.css';
-import { useLocation } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
 import Switch from 'react-switch';
 
-function useQuery() {
-  return new URLSearchParams(useLocation().search);
-}
-
 const MySwal = withReactContent(Swal);
 
 const GasOrderForm = () => {
-  const query = useQuery();
-  const id = query.get('id');
-
+  const [clientes, setClientes] = useState([]);
+  const [proveedores, setProveedores] = useState([]);
+  const [terminales, setTerminales] = useState([]);
+  const [grupoWhatsapp, setGrupoWhatsapp] = useState('');
   const [cliente, setCliente] = useState(null);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [servicios, setServicios] = useState({});
-  const [terminales, setTerminales] = useState([]);
+  const proveedorTextoRef = useRef(null);
+  const terminalTextoRef = useRef(null);
 
   const [formData, setFormData] = useState({
+    clienteId: '',
     fca: false,
     estacion: '',
     estacion2: '',
@@ -30,7 +27,11 @@ const GasOrderForm = () => {
     gasolina1: '',
     gasolina2: '',
     proveedor: '',
+    proveedorManual: false,
+    proveedorTexto: '',
     terminal: '',
+    terminalManual: false,
+    terminalTexto: '',
     fechaEntrega: '',
     observaciones: '',
   });
@@ -38,18 +39,43 @@ const GasOrderForm = () => {
   const tiposGasolina = ['Regular', 'Premium', 'Diesel'];
 
   useEffect(() => {
-    if (cliente) {
-      const hasNoEstaciones = cliente.estaciones.length === 0;
-      const oneEstacion = cliente.estaciones.length === 1;
-      const estacionUnica = oneEstacion ? cliente.estaciones[0] : '';
-
-      setFormData((f) => ({
-        ...f,
-        fca: hasNoEstaciones,
-        estacion: estacionUnica,
-        estacion2: estacionUnica,
-      }));
+    async function fetchDatos() {
+      try {
+        const resp = await fetch('/clientes.json');
+        const data = await resp.json();
+        setClientes(data.clientes || []);
+        setProveedores(data.proveedores || []);
+        setTerminales(data.terminales || []);
+        setGrupoWhatsapp(data.grupoWhatsapp || '');
+      } catch (err) {
+        console.error(err);
+        setError('Error cargando datos del formulario');
+      }
     }
+    fetchDatos();
+  }, []);
+
+  useEffect(() => {
+    if (!cliente) return;
+    const oneEstacion = cliente.estaciones.length === 1;
+    const estacionUnica = oneEstacion ? cliente.estaciones[0] : '';
+
+    setFormData((f) => ({
+      ...f,
+      estacion: estacionUnica,
+      estacion2: estacionUnica,
+      tipoRemolque: '',
+      gasolina1: '',
+      gasolina2: '',
+      proveedor: '',
+      proveedorManual: false,
+      proveedorTexto: '',
+      terminal: '',
+      terminalManual: false,
+      terminalTexto: '',
+      fechaEntrega: '',
+      observaciones: '',
+    }));
   }, [cliente]);
 
   useEffect(() => {
@@ -62,42 +88,32 @@ const GasOrderForm = () => {
   }, [terminales]);
 
   useEffect(() => {
-    // Actualiza las terminales disponibles según el proveedor seleccionado
-    const terminalesProveedor = servicios?.[formData.proveedor]?.terminales || [];
-    setTerminales(terminalesProveedor);
-  }, [formData.proveedor, servicios]);
+    if (formData.proveedorManual) {
+      proveedorTextoRef.current?.focus();
+    }
+  }, [formData.proveedorManual]);
 
   useEffect(() => {
-    async function fetchCliente() {
-      if (!id) {
-        setError('URL inválida: no se proporcionó identificador');
-        return;
-      }
-      try {
-        const resp = await fetch('/clientes.json');
-        const data = await resp.json();
-        const c = data.clientes.find((cl) => cl.id === id);
-        if (!c) {
-          setError(`Identificador "${id}" no encontrado`);
-        } else {
-          setCliente(c);
-          setServicios(data.servicios || {});
-        }
-      } catch (err) {
-        console.error(err);
-        setError('Error cargando datos de cliente');
-      }
+    if (formData.terminalManual) {
+      terminalTextoRef.current?.focus();
     }
-    fetchCliente();
-  }, [id]);
+  }, [formData.terminalManual]);
+
+  const handleClienteChange = (e) => {
+    const selectedId = e.target.value;
+    const c = clientes.find((cl) => cl.id === selectedId) || null;
+    setFormData((f) => ({ ...f, clienteId: selectedId }));
+    setCliente(c);
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
 
     // Reset gasolina selects si cambia tipoRemolque
     if (name === 'tipoRemolque') {
-      const oneEstacion = cliente.estaciones.length === 1;
-      const estacionUnica = oneEstacion ? cliente.estaciones[0] : '';
+      const estaciones = cliente?.estaciones || [];
+      const oneEstacion = estaciones.length === 1;
+      const estacionUnica = oneEstacion ? estaciones[0] : '';
 
       setFormData((f) => ({
         ...f,
@@ -110,21 +126,35 @@ const GasOrderForm = () => {
       return;
     }
 
-    // Reset terminal si cambia el proveedor
-    if (name === 'proveedor') {
-      setFormData((f) => ({ ...f, proveedor: value, terminal: '' }));
-      return;
-    }
-
     setFormData((f) => ({ ...f, [name]: value }));
   };
 
+  const toggleProveedorManual = (checked) => {
+    setFormData((f) => ({
+      ...f,
+      proveedorManual: checked,
+      proveedor: '',
+      proveedorTexto: '',
+    }));
+  };
+
+  const toggleTerminalManual = (checked) => {
+    setFormData((f) => ({
+      ...f,
+      terminalManual: checked,
+      terminal: '',
+      terminalTexto: '',
+    }));
+  };
+
   const handleReset = () => {
+    if (!cliente) return;
     const hasNoEstaciones = cliente.estaciones.length === 0;
     const oneEstacion = cliente.estaciones.length === 1;
     const estacionUnica = oneEstacion ? cliente.estaciones[0] : '';
 
-    setFormData({
+    setFormData((f) => ({
+      ...f,
       fca: hasNoEstaciones,
       estacion: estacionUnica,
       estacion2: estacionUnica,
@@ -132,14 +162,21 @@ const GasOrderForm = () => {
       gasolina1: '',
       gasolina2: '',
       proveedor: '',
+      proveedorManual: false,
+      proveedorTexto: '',
       terminal: '',
+      terminalManual: false,
+      terminalTexto: '',
       fechaEntrega: '',
       observaciones: '',
-    });
+    }));
   };
 
  const handleSubmit = async (e) => {
   e.preventDefault();
+
+  const nombreProveedor = formData.proveedorManual ? formData.proveedorTexto : formData.proveedor;
+  const nombreTerminal = formData.terminalManual ? formData.terminalTexto : formData.terminal;
 
   const resumen = `
     <div style="
@@ -152,6 +189,7 @@ const GasOrderForm = () => {
       margin-top: 10px;
     ">
       <div><strong>FCA:</strong></div> <div>${formData.fca ? 'Sí' : 'No'}</div>
+      <div><strong>Cliente:</strong></div> <div>${cliente.nombre}</div>
       <div><strong>Tipo Remolque:</strong></div> <div>${formData.tipoRemolque}</div>
       ${
         cliente.estaciones.length > 0
@@ -169,8 +207,8 @@ const GasOrderForm = () => {
           ? `<div><strong>Combustible R2:</strong></div> <div>${formData.gasolina2}</div>`
           : ''
       }
-      <div><strong>Proveedor:</strong></div> <div>${formData.proveedor}</div>
-      <div><strong>Terminal:</strong></div> <div>${formData.terminal}</div>
+      <div><strong>Proveedor:</strong></div> <div>${nombreProveedor}</div>
+      <div><strong>Terminal:</strong></div> <div>${nombreTerminal}</div>
       <div><strong>${formData.fca ? 'Fecha de carga:' : 'Fecha de entrega:'}</strong></div>
       <div>${formData.fechaEntrega}</div>
       ${formData.observaciones ? `<div><strong>Observaciones:</strong></div> <div>${formData.observaciones}</div>` : ''}
@@ -197,21 +235,21 @@ const GasOrderForm = () => {
 
   const payload = {
     nombreCliente: cliente.nombre,
-    nombreGrupo: cliente.grupo,
+    nombreGrupo: grupoWhatsapp,
     fca: formData.fca ? 1 : 0,
     estacion: cliente.estaciones.length > 0 ? formData.estacion : null,
     estacion2: ['Full', 'Patona compartida'].includes(formData.tipoRemolque) ? formData.estacion2 : null,
     tipoRemolque: formData.tipoRemolque,
     gasolina1: formData.gasolina1,
     gasolina2: ['Full', 'Patona compartida'].includes(formData.tipoRemolque) ? formData.gasolina2 : null,
-    proveedor: formData.proveedor,
-    terminal: formData.terminal,
+    proveedor: nombreProveedor,
+    terminal: nombreTerminal,
     fechaEntrega: formData.fechaEntrega,
     observaciones: formData.observaciones,
   };
 
   try {
-    await axios.post('https://creek-fuels-api.up.railway.app/send-message', payload);
+    await axios.post('https://pedidos-combustible-api.up.railway.app/send-message', payload);
     //await axios.post('http://localhost:8080/send-message', payload);
     setIsLoading(false); // ✅ Desactiva el spinner antes de mostrar mensaje
     await MySwal.fire('¡Pedido enviado!', 'El pedido fue enviado correctamente.', 'success');
@@ -223,13 +261,8 @@ const GasOrderForm = () => {
   }
 };
 
-
-
   if (error) {
-  return <div className="form-container"><p className="error-message">{error}</p></div>;
-  }
-  if (!cliente) {
-    return <div className="form-container"><p>Cargando cliente...</p></div>;
+    return <div className="form-container"><p className="error-message">{error}</p></div>;
   }
 
   return (
@@ -240,7 +273,7 @@ const GasOrderForm = () => {
             <div className="spinner" />
           </div>
         )}
-        <h2>Pedido de combustible de {cliente.nombre}</h2>
+        <h2>Pedido de combustible</h2>
         <form onSubmit={handleSubmit}>
           <div className="form-row">
             <div className="form-group fca-switch">
@@ -248,7 +281,6 @@ const GasOrderForm = () => {
               <Switch
                 onChange={(checked) => setFormData((f) => ({ ...f, fca: checked }))}
                 checked={formData.fca}
-                disabled={cliente.estaciones.length === 0}
                 onColor="#198754"
                 offColor="#ccc"
                 uncheckedIcon={false}
@@ -256,6 +288,16 @@ const GasOrderForm = () => {
                 height={20}
                 width={48}
               />
+            </div>
+
+            <div className="form-group">
+              <label>Cliente</label>
+              <select name="clienteId" value={formData.clienteId} onChange={handleClienteChange} required>
+                <option value="">Selecciona</option>
+                {clientes.map((c) => (
+                  <option key={c.id} value={c.id}>{c.nombre}</option>
+                ))}
+              </select>
             </div>
 
             <div className="form-group">
@@ -268,13 +310,13 @@ const GasOrderForm = () => {
                 <option value="Full">Full</option>
               </select>
             </div>
-            
-            {cliente.estaciones.length > 0 && (
+
+            {(!cliente || cliente.estaciones.length > 0) && (
               <div className="form-group">
                 <label>Estación</label>
-                <select name="estacion" value={formData.estacion} onChange={handleChange} required>
+                <select name="estacion" value={formData.estacion} onChange={handleChange} disabled={!cliente} required>
                   <option value="">Selecciona</option>
-                  {cliente.estaciones.map((est) => (
+                  {(cliente?.estaciones || []).map((est) => (
                     <option key={est} value={est}>{est}</option>
                   ))}
                 </select>
@@ -289,12 +331,12 @@ const GasOrderForm = () => {
               </select>
             </div>
 
-            {['Full', 'Patona compartida'].includes(formData.tipoRemolque) && cliente.estaciones.length > 0 && (
+            {['Full', 'Patona compartida'].includes(formData.tipoRemolque) && (!cliente || cliente.estaciones.length > 0) && (
               <div className="form-group">
                 <label>Estación 2</label>
-                <select name="estacion2" value={formData.estacion2} onChange={handleChange} required>
+                <select name="estacion2" value={formData.estacion2} onChange={handleChange} disabled={!cliente} required>
                   <option value="">Selecciona</option>
-                  {cliente.estaciones.map((est) => (
+                  {(cliente?.estaciones || []).map((est) => (
                     <option key={est} value={est}>{est}</option>
                   ))}
                 </select>
@@ -313,22 +355,72 @@ const GasOrderForm = () => {
 
             <div className="form-group">
               <label>Proveedor</label>
-              <select name="proveedor" value={formData.proveedor} onChange={handleChange} required>
-                <option value="">Selecciona</option>
-                {Object.keys(servicios).map((s) => (
-                  <option key={s} value={s}>{s}</option>
-                ))}
-              </select>
+              {!formData.proveedorManual ? (
+                <select name="proveedor" value={formData.proveedor} onChange={handleChange} required>
+                  <option value="">Selecciona</option>
+                  {proveedores.map((p) => (
+                    <option key={p} value={p}>{p}</option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  ref={proveedorTextoRef}
+                  type="text"
+                  name="proveedorTexto"
+                  value={formData.proveedorTexto}
+                  onChange={handleChange}
+                  placeholder="Escribe el proveedor"
+                  required
+                />
+              )}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '6px' }}>
+                <Switch
+                  onChange={(checked) => toggleProveedorManual(checked)}
+                  checked={formData.proveedorManual}
+                  onColor="#198754"
+                  offColor="#ccc"
+                  uncheckedIcon={false}
+                  checkedIcon={false}
+                  height={18}
+                  width={40}
+                />
+                <span style={{ fontSize: '12px', color: '#fff' }}>No encuentro mi proveedor</span>
+              </div>
             </div>
 
             <div className="form-group">
               <label>Terminal</label>
-              <select name="terminal" value={formData.terminal} onChange={handleChange} required disabled={!formData.proveedor}>
-                <option value="">Selecciona</option>
-                {terminales.map((t) => (
-                  <option key={t} value={t}>{t}</option>
-                ))}
-              </select>
+              {!formData.terminalManual ? (
+                <select name="terminal" value={formData.terminal} onChange={handleChange} required>
+                  <option value="">Selecciona</option>
+                  {terminales.map((t) => (
+                    <option key={t} value={t}>{t}</option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  ref={terminalTextoRef}
+                  type="text"
+                  name="terminalTexto"
+                  value={formData.terminalTexto}
+                  onChange={handleChange}
+                  placeholder="Escribe la terminal"
+                  required
+                />
+              )}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '6px' }}>
+                <Switch
+                  onChange={(checked) => toggleTerminalManual(checked)}
+                  checked={formData.terminalManual}
+                  onColor="#198754"
+                  offColor="#ccc"
+                  uncheckedIcon={false}
+                  checkedIcon={false}
+                  height={18}
+                  width={40}
+                />
+                <span style={{ fontSize: '12px', color: '#fff' }}>No encuentro mi terminal</span>
+              </div>
             </div>
 
             <div className="form-group date-compact">
