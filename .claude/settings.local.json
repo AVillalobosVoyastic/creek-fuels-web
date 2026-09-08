@@ -5,7 +5,12 @@
       "Bash(timeout 15 npm view puppeteer version)",
       "Bash(mkdir -p /tmp/claude-1000/-mnt-c-laragon-www-creek-fuels-web/3adb18c6-3c6f-4212-b9bf-bc59347bcedf/scratchpad/pdfgen)",
       "Bash(npm init *)",
-      "Bash(npm install *)"
+      "Bash(npm install *)",
+      "Read(//tmp/**)",
+      "Bash(curl -s http://localhost:5173/ -o /dev/null -w \"%{http_code}\\\\n\")",
+      "Bash(nohup npm run dev)",
+      "Bash(disown)",
+      "Bash(curl -s http://localhost:5173/clientes.json -o /dev/null -w \"%{http_code}\\\\n\")"
     ]
   }
 }

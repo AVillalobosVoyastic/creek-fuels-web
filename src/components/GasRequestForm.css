@@ -85,6 +85,16 @@ body label, h2 {
   opacity: 0.9;
 }
 
+@media (max-width: 480px) {
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+}
+
 .spinner-overlay {
   position: fixed;
   top: 0;

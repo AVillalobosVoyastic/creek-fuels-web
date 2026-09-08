@@ -17,12 +17,19 @@ const GasOrderForm = () => {
   const [isLoading, setIsLoading] = useState(false);
   const proveedorTextoRef = useRef(null);
   const terminalTextoRef = useRef(null);
+  const clienteTextoRef = useRef(null);
+  const estacionTextoRef = useRef(null);
 
   const [formData, setFormData] = useState({
     clienteId: '',
+    clienteManual: false,
+    clienteTexto: '',
     fca: false,
     estacion: '',
     estacion2: '',
+    estacionManual: false,
+    estacionTexto: '',
+    estacion2Texto: '',
     tipoRemolque: '',
     gasolina1: '',
     gasolina2: '',
@@ -35,6 +42,8 @@ const GasOrderForm = () => {
     fechaEntrega: '',
     observaciones: '',
   });
+
+  const estacionManualActivo = formData.clienteManual || formData.estacionManual;
 
   const tiposGasolina = ['Regular', 'Premium', 'Diesel'];
 
@@ -99,6 +108,25 @@ const GasOrderForm = () => {
     }
   }, [formData.terminalManual]);
 
+  useEffect(() => {
+    if (formData.clienteManual) {
+      clienteTextoRef.current?.focus();
+    }
+  }, [formData.clienteManual]);
+
+  useEffect(() => {
+    if (estacionManualActivo) {
+      estacionTextoRef.current?.focus();
+    }
+  }, [estacionManualActivo]);
+
+  useEffect(() => {
+    // Si no hay cliente seleccionado (manual), la estación obligatoriamente también es manual
+    if (formData.clienteManual && !formData.estacionManual) {
+      setFormData((f) => ({ ...f, estacionManual: true }));
+    }
+  }, [formData.clienteManual, formData.estacionManual]);
+
   const handleClienteChange = (e) => {
     const selectedId = e.target.value;
     const c = clientes.find((cl) => cl.id === selectedId) || null;
@@ -147,17 +175,47 @@ const GasOrderForm = () => {
     }));
   };
 
+  const toggleClienteManual = (checked) => {
+    setCliente(null);
+    setFormData((f) => ({
+      ...f,
+      clienteManual: checked,
+      clienteId: '',
+      clienteTexto: '',
+      // Sin cliente seleccionado no se pueden cargar sus estaciones: forzar modo manual
+      estacionManual: checked ? true : f.estacionManual,
+      estacion: '',
+      estacion2: '',
+      estacionTexto: '',
+      estacion2Texto: '',
+    }));
+  };
+
+  const toggleEstacionManual = (checked) => {
+    if (formData.clienteManual) return; // obligatorio mientras el cliente sea manual
+    setFormData((f) => ({
+      ...f,
+      estacionManual: checked,
+      estacion: '',
+      estacion2: '',
+      estacionTexto: '',
+      estacion2Texto: '',
+    }));
+  };
+
   const handleReset = () => {
-    if (!cliente) return;
-    const hasNoEstaciones = cliente.estaciones.length === 0;
-    const oneEstacion = cliente.estaciones.length === 1;
-    const estacionUnica = oneEstacion ? cliente.estaciones[0] : '';
+    const estaciones = cliente?.estaciones || [];
+    const hasNoEstaciones = !formData.clienteManual && estaciones.length === 0;
+    const oneEstacion = estaciones.length === 1;
+    const estacionUnica = oneEstacion ? estaciones[0] : '';
 
     setFormData((f) => ({
       ...f,
       fca: hasNoEstaciones,
       estacion: estacionUnica,
       estacion2: estacionUnica,
+      estacionTexto: '',
+      estacion2Texto: '',
       tipoRemolque: '',
       gasolina1: '',
       gasolina2: '',
@@ -177,6 +235,10 @@ const GasOrderForm = () => {
 
   const nombreProveedor = formData.proveedorManual ? formData.proveedorTexto : formData.proveedor;
   const nombreTerminal = formData.terminalManual ? formData.terminalTexto : formData.terminal;
+  const nombreCliente = formData.clienteManual ? formData.clienteTexto : cliente?.nombre;
+  const hasEstaciones = formData.clienteManual || (cliente?.estaciones?.length ?? 0) > 0;
+  const nombreEstacion = estacionManualActivo ? formData.estacionTexto : formData.estacion;
+  const nombreEstacion2 = estacionManualActivo ? formData.estacion2Texto : formData.estacion2;
 
   const resumen = `
     <div style="
@@ -189,16 +251,16 @@ const GasOrderForm = () => {
       margin-top: 10px;
     ">
       <div><strong>FCA:</strong></div> <div>${formData.fca ? 'Sí' : 'No'}</div>
-      <div><strong>Cliente:</strong></div> <div>${cliente.nombre}</div>
+      <div><strong>Cliente:</strong></div> <div>${nombreCliente}</div>
       <div><strong>Tipo Remolque:</strong></div> <div>${formData.tipoRemolque}</div>
       ${
-        cliente.estaciones.length > 0
-          ? `<div><strong>Estación 1:</strong></div> <div>${formData.estacion}</div>`
+        hasEstaciones
+          ? `<div><strong>Estación 1:</strong></div> <div>${nombreEstacion}</div>`
           : ''
       }
       ${
-        ['Full', 'Patona compartida'].includes(formData.tipoRemolque) && cliente.estaciones.length > 0
-          ? `<div><strong>Estación 2:</strong></div> <div>${formData.estacion2}</div>`
+        ['Full', 'Patona compartida'].includes(formData.tipoRemolque) && hasEstaciones
+          ? `<div><strong>Estación 2:</strong></div> <div>${nombreEstacion2}</div>`
           : ''
       }
       <div><strong>Combustible R1:</strong></div> <div>${formData.gasolina1}</div>
@@ -234,11 +296,11 @@ const GasOrderForm = () => {
   setIsLoading(true);
 
   const payload = {
-    nombreCliente: cliente.nombre,
+    nombreCliente,
     nombreGrupo: grupoWhatsapp,
     fca: formData.fca ? 1 : 0,
-    estacion: cliente.estaciones.length > 0 ? formData.estacion : null,
-    estacion2: ['Full', 'Patona compartida'].includes(formData.tipoRemolque) ? formData.estacion2 : null,
+    estacion: hasEstaciones ? nombreEstacion : null,
+    estacion2: ['Full', 'Patona compartida'].includes(formData.tipoRemolque) && hasEstaciones ? nombreEstacion2 : null,
     tipoRemolque: formData.tipoRemolque,
     gasolina1: formData.gasolina1,
     gasolina2: ['Full', 'Patona compartida'].includes(formData.tipoRemolque) ? formData.gasolina2 : null,
@@ -292,12 +354,37 @@ const GasOrderForm = () => {
 
             <div className="form-group">
               <label>Cliente</label>
-              <select name="clienteId" value={formData.clienteId} onChange={handleClienteChange} required>
-                <option value="">Selecciona</option>
-                {clientes.map((c) => (
-                  <option key={c.id} value={c.id}>{c.nombre}</option>
-                ))}
-              </select>
+              {!formData.clienteManual ? (
+                <select name="clienteId" value={formData.clienteId} onChange={handleClienteChange} required>
+                  <option value="">Selecciona</option>
+                  {clientes.map((c) => (
+                    <option key={c.id} value={c.id}>{c.nombre}</option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  ref={clienteTextoRef}
+                  type="text"
+                  name="clienteTexto"
+                  value={formData.clienteTexto}
+                  onChange={handleChange}
+                  placeholder="Escribe el nombre del cliente"
+                  required
+                />
+              )}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '6px' }}>
+                <Switch
+                  onChange={(checked) => toggleClienteManual(checked)}
+                  checked={formData.clienteManual}
+                  onColor="#198754"
+                  offColor="#ccc"
+                  uncheckedIcon={false}
+                  checkedIcon={false}
+                  height={18}
+                  width={40}
+                />
+                <span style={{ fontSize: '12px', color: '#fff' }}>No encuentro mi cliente</span>
+              </div>
             </div>
 
             <div className="form-group">
@@ -311,15 +398,41 @@ const GasOrderForm = () => {
               </select>
             </div>
 
-            {(!cliente || cliente.estaciones.length > 0) && (
+            {(formData.clienteManual || !cliente || cliente.estaciones.length > 0) && (
               <div className="form-group">
                 <label>Estación</label>
-                <select name="estacion" value={formData.estacion} onChange={handleChange} disabled={!cliente} required>
-                  <option value="">Selecciona</option>
-                  {(cliente?.estaciones || []).map((est) => (
-                    <option key={est} value={est}>{est}</option>
-                  ))}
-                </select>
+                {!estacionManualActivo ? (
+                  <select name="estacion" value={formData.estacion} onChange={handleChange} disabled={!cliente} required>
+                    <option value="">Selecciona</option>
+                    {(cliente?.estaciones || []).map((est) => (
+                      <option key={est} value={est}>{est}</option>
+                    ))}
+                  </select>
+                ) : (
+                  <input
+                    ref={estacionTextoRef}
+                    type="text"
+                    name="estacionTexto"
+                    value={formData.estacionTexto}
+                    onChange={handleChange}
+                    placeholder="Escribe la estación"
+                    required
+                  />
+                )}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '6px' }}>
+                  <Switch
+                    onChange={(checked) => toggleEstacionManual(checked)}
+                    checked={estacionManualActivo}
+                    disabled={formData.clienteManual}
+                    onColor="#198754"
+                    offColor="#ccc"
+                    uncheckedIcon={false}
+                    checkedIcon={false}
+                    height={18}
+                    width={40}
+                  />
+                  <span style={{ fontSize: '12px', color: '#fff' }}>No encuentro mi estación</span>
+                </div>
               </div>
             )}
 
@@ -331,15 +444,26 @@ const GasOrderForm = () => {
               </select>
             </div>
 
-            {['Full', 'Patona compartida'].includes(formData.tipoRemolque) && (!cliente || cliente.estaciones.length > 0) && (
+            {['Full', 'Patona compartida'].includes(formData.tipoRemolque) && (formData.clienteManual || !cliente || cliente.estaciones.length > 0) && (
               <div className="form-group">
                 <label>Estación 2</label>
-                <select name="estacion2" value={formData.estacion2} onChange={handleChange} disabled={!cliente} required>
-                  <option value="">Selecciona</option>
-                  {(cliente?.estaciones || []).map((est) => (
-                    <option key={est} value={est}>{est}</option>
-                  ))}
-                </select>
+                {!estacionManualActivo ? (
+                  <select name="estacion2" value={formData.estacion2} onChange={handleChange} disabled={!cliente} required>
+                    <option value="">Selecciona</option>
+                    {(cliente?.estaciones || []).map((est) => (
+                      <option key={est} value={est}>{est}</option>
+                    ))}
+                  </select>
+                ) : (
+                  <input
+                    type="text"
+                    name="estacion2Texto"
+                    value={formData.estacion2Texto}
+                    onChange={handleChange}
+                    placeholder="Escribe la estación"
+                    required
+                  />
+                )}
               </div>
             )}
 
